@@ -1,0 +1,270 @@
+/* Ad Blocker Content Script CSS */
+
+/* Core ad blocking selectors */
+div[id*="ad"]:not([id*="address"]):not([id*="badge"]):not([id*="thread"]):not([id*="head"]),
+div[class*="ad"]:not([class*="address"]):not([class*="badge"]):not([class*="thread"]):not([class*="head"]),
+div[id*="sponsor"],
+div[class*="sponsor"],
+div[id*="popup"],
+div[class*="popup"],
+div[id*="banner"],
+div[class*="banner"],
+.adsbygoogle,
+.amazon-ad,
+.outbrain-widget,
+.taboola-widget,
+.criteo-ad,
+iframe[src*="doubleclick"],
+iframe[src*="googleads"],
+iframe[src*="googlesyndication"],
+iframe[src*="amazon-adsystem"],
+img[width="1"][height="1"],
+img[style*="width:1px"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+}
+
+/* Social media widgets */
+.fb-like,
+.fb-share-button,
+.twitter-tweet,
+.twitter-follow-button,
+.instagram-media,
+.pinterest-widget,
+.linkedin-widget {
+  display: none !important;
+}
+
+/* Common ad containers by pattern */
+div[class*="advertisement"],
+div[id*="advertisement"],
+div[class*="promotional"],
+div[id*="promotional"],
+section[class*="ad"],
+section[id*="ad"],
+aside[class*="ad"],
+aside[id*="ad"] {
+  display: none !important;
+}
+
+/* Video ads */
+.video-ads,
+.preroll-ads,
+.midroll-ads,
+.postroll-ads,
+div[class*="video-ad"] {
+  display: none !important;
+}
+
+/* Newsletter signups and overlays */
+.newsletter-popup,
+.email-signup-overlay,
+.subscription-modal,
+div[class*="newsletter"][class*="popup"],
+div[id*="newsletter"][id*="popup"] {
+  display: none !important;
+}
+
+/* Cookie consent banners (optional - can be configured) */
+.cookie-banner,
+.cookie-notice,
+.cookie-consent,
+div[class*="cookie"][class*="banner"],
+div[id*="cookie"][id*="notice"] {
+  /* Commented out by default - users can enable in settings */
+  /* display: none !important; */
+}
+
+/* Affiliate links styling (don't hide, just mark) */
+a[href*="affiliate"],
+a[href*="ref="],
+a[href*="tracking"],
+a[class*="affiliate"] {
+  position: relative;
+}
+
+/* Element picker highlight styles */
+.adblock-element-picker-highlight {
+  outline: 2px dashed #ff4444 !important;
+  outline-offset: 2px !important;
+  background-color: rgba(255, 68, 68, 0.1) !important;
+  cursor: crosshair !important;
+}
+
+/* Notification styles for blocked content */
+.adblock-notification {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  background: #2d3748 !important;
+  color: white !important;
+  padding: 12px 16px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+  z-index: 999999 !important;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  max-width: 300px !important;
+  animation: adblock-slide-in 0.3s ease-out !important;
+}
+
+/* Notification icon */
+.adblock-notification-icon {
+  width: 16px !important;
+  height: 16px !important;
+  background: #48bb78 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Animation keyframes */
+@keyframes adblock-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes adblock-fade-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Clean up empty containers */
+div:empty[class*="ad"],
+div:empty[id*="ad"],
+section:empty[class*="ad"],
+aside:empty[class*="ad"] {
+  display: none !important;
+}
+
+/* Hide containers that only contain hidden ad elements */
+.adblock-empty-container {
+  display: none !important;
+}
+
+/* Specific site patterns */
+/* Google Search ads */
+.ads-ad,
+.ad_cclk,
+.commercial-unit-desktop-rhs,
+.commercial-unit-desktop-top {
+  display: none !important;
+}
+
+/* YouTube ads */
+.ytp-ad-overlay-container,
+.ytp-ad-text-overlay,
+.video-ads,
+.ytp-ad-player-overlay {
+  display: none !important;
+}
+
+/* Facebook ads */
+div[data-pagelet="FeedUnit_0"],
+div[data-pagelet*="FeedUnit"][data-pagelet*="ads"],
+.fbUserStory[data-gt*='"n":"AdUnit"'] {
+  display: none !important;
+}
+
+/* Twitter/X promoted content */
+div[data-testid="tweet"]:has(span:contains("Promoted")),
+div[data-testid="tweet"]:has(span:contains("Ad")) {
+  display: none !important;
+}
+
+/* LinkedIn ads */
+.feed-shared-update-v2__content:has(.feed-shared-update-v2__sponsored-label),
+.artdeco-card:has(.update-components-actor__meta-link:contains("Promoted")) {
+  display: none !important;
+}
+
+/* Reddit ads */
+.promotedlink,
+div[data-promoted="true"],
+.promoted-post {
+  display: none !important;
+}
+
+/* Amazon ads */
+.s-sponsored-list-header,
+div[data-component-type="s-search-result"]:has(span:contains("Sponsored")),
+.AdHolder {
+  display: none !important;
+}
+
+/* Clean up layout after blocking */
+.adblock-cleaned::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* Prevent ad container collapse flicker */
+.adblock-processing {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Element picker cursor override */
+body.adblock-element-picker-active,
+body.adblock-element-picker-active * {
+  cursor: crosshair !important;
+}
+
+/* High specificity overrides for stubborn ads */
+html div[id*="ad"]:not([id*="address"]):not([id*="badge"]):not([id*="thread"]):not([id*="head"]),
+html div[class*="ad"]:not([class*="address"]):not([class*="badge"]):not([class*="thread"]):not([class*="head"]),
+html iframe[src*="doubleclick"],
+html iframe[src*="googleads"],
+html .adsbygoogle {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Accessibility: Don't hide elements that might be important for screen readers */
+[role="main"] div[id*="ad"]:not([class*="advertisement"]),
+[role="article"] div[id*="ad"]:not([class*="advertisement"]),
+main div[id*="ad"]:not([class*="advertisement"]) {
+  /* These might be legitimate content, be more selective */
+}
+
+/* Performance optimization: Use transform for better performance */
+.adblock-hidden {
+  transform: translate3d(-9999px, -9999px, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
